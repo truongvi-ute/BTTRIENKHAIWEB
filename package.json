@@ -1,0 +1,24 @@
+{
+  "name": "bt-trienkhai-web",
+  "version": "1.0.0",
+  "description": "Backend API trung tam dao tao tin hoc (Node.js + Express) trien khai len Render",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "rest-api",
+    "render"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

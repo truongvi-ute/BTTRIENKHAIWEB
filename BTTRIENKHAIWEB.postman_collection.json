@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "BTTRIENKHAIWEB - Backend Trung tam Tin hoc",
+    "description": "Bộ sưu tập kiểm thử 5 API Backend Node.js + Express (Local và Render).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (GET /health)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Thông tin trung tâm (GET /api/center)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/center",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "center"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3a. Tất cả khóa học (GET /api/courses)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3b. Khóa học đang mở (GET /api/courses?status=true)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=true",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3c. Khóa học đã đóng (GET /api/courses?status=false)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=false",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "false"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4a. Chi tiết khóa học - Tồn tại (GET /api/courses/1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4b. Chi tiết khóa học - Không tồn tại 404 (GET /api/courses/999)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4c. Chi tiết khóa học - ID không hợp lệ 400 (GET /api/courses/abc)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/abc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "abc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5a. Tìm kiếm khóa học - React (GET /api/courses/search?name=React)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=React",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "React"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5b. Tìm kiếm khóa học - Không phân biệt hoa thường (GET /api/courses/search?name=react)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=react",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "react"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5c. Tìm kiếm khóa học - Không tìm thấy 404 (GET /api/courses/search?name=Python)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=Python",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "Python"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
